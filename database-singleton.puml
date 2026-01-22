@@ -1,0 +1,65 @@
+@startuml
+title JDBC Singleton - UML Class Diagram
+
+package "co.istad.jdbc.config" {
+  class DatabaseConfig <<Singleton>> {
+    - instance : DatabaseConfig
+    - connection : Connection
+    - DatabaseConfig()
+    + getInstance() : DatabaseConfig
+    + getConnection() : Connection
+  }
+}
+
+package "co.istad.jdbc.repository" {
+  class StudentRepository {
+    + findAll() : List<Student>
+    + save(student: Student) : int
+  }
+
+  class TeacherRepository {
+    + findAll() : List<Teacher>
+    + save(teacher: Teacher) : int
+  }
+
+  class CourseRepository {
+    + findAll() : List<Course>
+    + save(course: Course) : int
+  }
+
+  class EnrollmentRepository {
+    + findAll() : List<Enrollment>
+    + save(enrollment: Enrollment) : int
+  }
+
+  class PaymentRepository {
+    + findAll() : List<Payment>
+    + save(payment: Payment) : int
+  }
+}
+
+class MainApp {
+  + main(args: String[]) : void
+}
+
+' === Relationships (5 places use the singleton) ===
+StudentRepository ..> DatabaseConfig : uses\ngetInstance()
+TeacherRepository ..> DatabaseConfig : uses\ngetInstance()
+CourseRepository ..> DatabaseConfig : uses\ngetInstance()
+EnrollmentRepository ..> DatabaseConfig : uses\ngetInstance()
+PaymentRepository ..> DatabaseConfig : uses\ngetInstance()
+
+MainApp ..> StudentRepository
+MainApp ..> TeacherRepository
+MainApp ..> CourseRepository
+MainApp ..> EnrollmentRepository
+MainApp ..> PaymentRepository
+
+note right of DatabaseConfig
+  Singleton:
+  - private constructor
+  - one instance per JVM
+  - global access getInstance()
+end note
+
+@enduml
